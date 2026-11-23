@@ -163,6 +163,12 @@ func typeAsString(typ vocab.Typer) string {
 }
 
 func WithGeneratedID() vocab.WithObjectFn {
+	if SetItemID != nil {
+		return func(ob *vocab.Object) error {
+			SetItemID(ob)
+			return nil
+		}
+	}
 	return setObjectID
 }
 
@@ -265,43 +271,43 @@ func RandomItem(attrTo vocab.LinkOrIRI) vocab.Item {
 
 func RandomObjectByType(attrTo vocab.Item, typ vocab.ActivityVocabularyType) vocab.Item {
 	return build.Object(
-		WithGeneratedID(),
 		build.WithType(typ),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithPublished(getRandomTime()),
 		build.WithAudience(vocab.PublicNS),
-		WithRandomObjectCollections(),
 		setContentByType(typ),
+		WithGeneratedID(),
+		WithRandomObjectCollections(),
 	)
 }
 
 func RandomProfile(attrTo vocab.LinkOrIRI) vocab.Item {
 	return build.Profile(
-		WithGeneratedID(),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithPublished(getRandomTime()),
 		build.WithAudience(vocab.PublicNS),
+		WithGeneratedID(),
 		WithRandomObjectCollections(),
 	)
 }
 
 func RandomPlace(attrTo vocab.LinkOrIRI) vocab.Item {
 	return build.Place(
-		WithGeneratedID(),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithPublished(getRandomTime()),
 		build.WithAudience(vocab.PublicNS),
+		WithGeneratedID(),
 		WithRandomObjectCollections(),
 	)
 }
 
 func RandomTombstone(attrTo vocab.LinkOrIRI) vocab.Item {
 	return build.Tombstone(
-		WithGeneratedID(),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithPublished(getRandomTime()),
 		build.WithAudience(vocab.PublicNS),
 		build.WithFormerType(getRandomActorType()),
+		WithGeneratedID(),
 		WithRandomObjectCollections(),
 	)
 }
@@ -350,12 +356,12 @@ var emptyType = vocab.ActivityVocabularyType("-")
 
 func RandomObject(attrTo vocab.LinkOrIRI) vocab.Item {
 	return build.Object(
-		WithGeneratedID(),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithAudience(vocab.PublicNS),
 		build.WithPublished(getRandomTime()),
-		WithRandomObjectCollections(),
 		setContentByType(emptyType),
+		WithGeneratedID(),
+		WithRandomObjectCollections(),
 	)
 }
 
@@ -524,12 +530,10 @@ func getNonDestructiveActivityTypeByObject(ob vocab.LinkOrIRI) vocab.ActivityVoc
 
 func getActivityInit(ob vocab.LinkOrIRI, attrTo vocab.LinkOrIRI) ([]build.InitFn, vocab.Typer) {
 	initFns := []build.InitFn{
-		WithGeneratedID(),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithActor(attrTo.GetLink()),
 		build.WithTo(RootID, vocab.PublicNS),
 		build.WithPublished(getRandomTime()),
-		WithRandomObjectCollections(),
 	}
 	typ := getNonDestructiveActivityTypeByObject(ob)
 	initFns = append(initFns, build.WithType(typ))
@@ -547,6 +551,7 @@ func getActivityInit(ob vocab.LinkOrIRI, attrTo vocab.LinkOrIRI) ([]build.InitFn
 			initFns = append(initFns, build.WithObject(ob.GetLink()))
 		}
 	}
+	initFns = append(initFns, WithGeneratedID(), WithRandomObjectCollections())
 
 	return initFns, typ
 }
@@ -587,7 +592,6 @@ func getRandomActorType() vocab.ActivityVocabularyType {
 func RandomActor(attrTo vocab.LinkOrIRI) vocab.Item {
 	name := names.GetRandom()
 	return build.Actor(
-		WithGeneratedID(),
 		build.WithType(getRandomActorType()),
 		build.WithIcon(RandomImage("image/png", attrTo.GetLink())),
 		build.WithAttributedTo(attrTo.GetLink()),
@@ -595,9 +599,10 @@ func RandomActor(attrTo vocab.LinkOrIRI) vocab.Item {
 		build.WithName(name),
 		build.WithPreferredUsername(name),
 		build.WithPublished(getRandomTime()),
+		WithGeneratedID(),
+		WithRandomActorCollections(),
 		build.WithInbox(),
 		build.WithOutbox(),
-		WithRandomActorCollections(),
 	)
 }
 
@@ -635,11 +640,11 @@ func getRandomWord() string {
 
 func RandomTag(attrTo vocab.LinkOrIRI) vocab.Item {
 	return build.Object(
-		WithGeneratedID(),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithAudience(vocab.PublicNS),
 		build.WithName(vocab.DefaultLangValue("#"+getRandomWord())),
 		build.WithPublished(getRandomTime()),
+		WithGeneratedID(),
 		WithRandomObjectCollections(),
 	)
 }
@@ -649,13 +654,13 @@ func RandomImage(mime vocab.MimeType, parent vocab.Item) vocab.Item {
 	buf := make([]byte, base64.RawStdEncoding.EncodedLen(len(data)))
 	base64.RawStdEncoding.Encode(buf, data)
 	return build.Image(
-		WithGeneratedID(),
 		build.WithAttributedTo(parent.GetLink()),
 		build.WithMediaType(mime),
 		build.WithAudience(vocab.PublicNS),
 		build.WithName(vocab.DefaultLangValue("#"+getRandomWord())),
 		build.WithPublished(getRandomTime()),
 		build.WithContent(buf),
+		WithGeneratedID(),
 		WithRandomObjectCollections(),
 	)
 }
@@ -674,21 +679,21 @@ func getRandomHref() vocab.IRI {
 
 func RandomLink(_ vocab.LinkOrIRI) vocab.Item {
 	return build.Link(
-		WithGeneratedID(),
 		build.WithType(getRandomLinkType()),
 		build.WithName(getRandomName()),
 		build.WithHref(getRandomHref()),
 		build.WithHrefLang(vocab.DefaultLang),
+		WithGeneratedID(),
 	)
 }
 
 func CreateActivity(ob vocab.LinkOrIRI, attrTo vocab.LinkOrIRI) vocab.Item {
 	initFns := []build.InitFn{
-		WithGeneratedID(),
 		build.WithAttributedTo(attrTo.GetLink()),
 		build.WithTo(RootID, vocab.PublicNS),
 		build.WithPublished(getRandomTime()),
 		build.WithActor(attrTo.GetLink()),
+		WithGeneratedID(),
 		WithRandomObjectCollections(),
 	}
 	if it, ok := ob.(vocab.Item); ok {
