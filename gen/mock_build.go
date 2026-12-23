@@ -162,14 +162,11 @@ func typeAsString(typ vocab.Typer) string {
 	return "tag"
 }
 
-func WithGeneratedID() vocab.WithObjectFn {
+func WithGeneratedID() vocab.WithItemFn {
 	if SetItemID != nil {
-		return func(ob *vocab.Object) error {
-			SetItemID(ob)
-			return nil
-		}
+		return SetItemID
 	}
-	return setObjectID
+	return DefaultIDSetter
 }
 
 func setObjectID(ob *vocab.Object) error {
@@ -207,18 +204,17 @@ func setLinkID(ob *vocab.Link) error {
 	return nil
 }
 
-func DefaultSetter(it vocab.Item) {
-	if vocab.IsObject(it) {
-		_ = vocab.OnObject(it, setObjectID)
-	}
+func DefaultIDSetter(it vocab.Item) error {
+	defer addToGenCache(it)
+
 	if vocab.IsLink(it) {
-		_ = vocab.OnLink(it, setLinkID)
+		return vocab.OnLink(it, setLinkID)
 	}
 
-	addToGenCache(it)
+	return vocab.OnObject(it, setObjectID)
 }
 
-var SetItemID = DefaultSetter
+var SetItemID = DefaultIDSetter
 
 var CollectionTypes = vocab.ActivityVocabularyTypes{vocab.OrderedCollectionType, vocab.CollectionType}
 
