@@ -9,12 +9,12 @@ github.com/bits-and-blooms/bitset v1.30.2/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/dgrijalva/jwt-go v3.2.0+incompatible/go.mod h1:E3ru+11k8xSBh+hMPgOLZmtrrCbhqsmaPHjLKYnJCaQ=
-github.com/go-ap/activitypub v0.0.0-20261223191506-5c3003f5d1f7 h1:ueoWdU8pA+WKUxIvELQu52663+/nrEeUxRPzmBJ3ckU=
-github.com/go-ap/activitypub v0.0.0-20261223191506-5c3003f5d1f7/go.mod h1:EF77D9yw9q8jHqlgiQRdsynTGAuyAP2dRUzd1TAs2Ko=
+github.com/go-ap/activitypub v0.0.0-20261225113052-b7bbc95d8ffd h1:D3DdXfatk/l3w7hHtdIx8t8MjltxTkIT1LHEwgZ+smU=
+github.com/go-ap/activitypub v0.0.0-20261225113052-b7bbc95d8ffd/go.mod h1:EF77D9yw9q8jHqlgiQRdsynTGAuyAP2dRUzd1TAs2Ko=
 github.com/go-ap/errors v0.0.0-20261107170344-5391268d9d2c h1:PZW1nVDRySL1RTaxT6tAxwOl9mGqNgOnUqbw2wAz/ME=
 github.com/go-ap/errors v0.0.0-20261107170344-5391268d9d2c/go.mod h1:dqDuYtQWH2GLodzfE+wKsEXEkWSHoGW43JZwGJapgX4=
-github.com/go-ap/filters v0.0.0-20261223191858-6f47233c4be3 h1:yGEOkCK9YrD3pqRK/YBPRUTf5F6GI+ymvpv3aKLB4QQ=
-github.com/go-ap/filters v0.0.0-20261223191858-6f47233c4be3/go.mod h1:cZorBH+mrZyWV2S890N6RmArpGF1pq4F+zGntWcWdd0=
+github.com/go-ap/filters v0.0.0-20261225113525-a5dc3217838d h1:cir4293skxey/G+W4au0Q5dxsm7l7VnUYmu4c5rJHxs=
+github.com/go-ap/filters v0.0.0-20261225113525-a5dc3217838d/go.mod h1:1DUhlxqaVjY6ClU4yaoV3/fdjcKBiBsKych05t8TVwg=
 github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894 h1:+LsrWlcFus3LiSUSkYOmJ5TQplAKO7q7jmzQr1xnhLs=
 github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894/go.mod h1:4h93IBxgfnE/DEleMLgJ/XCeu/RtQ+MUh3ucANseeXA=
 github.com/golang/protobuf v1.2.0/go.mod h1:6lQm79b+lXiMfvg/cZm0SGofjICqVBUtrP5yJMmIC1U=
